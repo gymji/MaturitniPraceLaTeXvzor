@@ -8,7 +8,9 @@
 #   make mrproper   smaže i mprace.pdf a ZIP (vzor.pdf zůstává)
 #   make install    nainstaluje TeX Live (Ubuntu/Debian/GitHub Codespaces)
 
-LATEXMK  = latexmk -xelatex -interaction=nonstopmode -file-line-error
+# latexmkrc má $max_repeat = 2 (limit 10 s free Overleafu). Lokálně to nestačí a latexmk
+# skončí chybou 12 -> přebít výchozí hodnotou 5 (-e se vyhodnotí až po načtení latexmkrc).
+LATEXMK  = latexmk -e '$$max_repeat=5' -xelatex -interaction=nonstopmode -file-line-error
 ZIP_OUT  = MaturitniPrace-overleaf.zip
 # Co patří do odlehčeného ZIPu pro Overleaf (jen soubory verzované v gitu).
 # Bez vzor.tex, vzor/kapitoly a vzor/obrazky: jediný soubor s \documentclass
